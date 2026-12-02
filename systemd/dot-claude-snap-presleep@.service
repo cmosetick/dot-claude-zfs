@@ -1,0 +1,12 @@
+[Unit]
+Description=ZFS snapshot of ~%i/.claude before sleep
+# Pulled in by sleep.target on every suspend; finishes before suspend.
+Before=sleep.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/dot-claude-zfs/%i.conf
+ExecStart=/usr/local/sbin/dot-claude-snap.zsh %i presleep
+
+[Install]
+WantedBy=sleep.target

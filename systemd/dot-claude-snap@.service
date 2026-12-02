@@ -1,0 +1,10 @@
+[Unit]
+Description=Rotating ZFS snapshots of ~%i/.claude
+After=zfs-mount.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/dot-claude-zfs/%i.conf
+ExecStart=/usr/local/sbin/dot-claude-snap.zsh %i
+Nice=10
+IOSchedulingClass=idle

@@ -1,0 +1,15 @@
+[Unit]
+Description=ZFS snapshot of ~%i/.claude before shutdown/reboot
+# Units stop in reverse After= order, so ExecStop runs before ZFS
+# is unmounted/exported.
+After=zfs-mount.service zfs-import.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/dot-claude-zfs/%i.conf
+ExecStart=/bin/true
+ExecStop=/usr/local/sbin/dot-claude-snap.zsh %i presleep
+
+[Install]
+WantedBy=multi-user.target

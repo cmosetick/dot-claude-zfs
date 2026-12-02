@@ -1,0 +1,6 @@
+ARG IMAGE=docker.io/library/ubuntu:24.04
+FROM ${IMAGE}
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      zfsutils-linux zsh rsync procps sudo \
+ && rm -rf /var/lib/apt/lists/*

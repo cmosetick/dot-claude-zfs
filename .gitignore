@@ -1,0 +1,19 @@
+# Test VM state: ssh keys, seed ISO, rendered XML and cloud-init
+tests/vm/.cache/
+.cache/
+
+# Disk and install images, wherever they end up
+*.img
+*.iso
+*.qcow2
+*.raw
+*.part
+
+# Private keys and known_hosts
+id_*
+!id_*.pub
+known_hosts
+*.sock
+
+# Scratch
+temp/

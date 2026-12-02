@@ -1,0 +1,17 @@
+#cloud-config
+# Rendered by create-vm.zsh. @NAME@ and @PUBKEY@ are filled in.
+hostname: @NAME@
+users:
+  - name: tester
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - @PUBKEY@
+package_update: true
+packages:
+  - zfsutils-linux
+  - zsh
+  - rsync
+  - qemu-guest-agent
+runcmd:
+  - systemctl enable --now qemu-guest-agent
