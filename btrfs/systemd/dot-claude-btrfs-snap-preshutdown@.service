@@ -1,0 +1,15 @@
+[Unit]
+Description=Btrfs snapshot of ~%i/.claude before shutdown/reboot
+# Units stop in reverse After= order, so ExecStop runs before /home is
+# unmounted.
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/dot-claude-btrfs/%i.conf
+ExecStart=/bin/true
+ExecStop=/usr/local/sbin/dot-claude-btrfs-snap.zsh %i presleep
+
+[Install]
+WantedBy=multi-user.target

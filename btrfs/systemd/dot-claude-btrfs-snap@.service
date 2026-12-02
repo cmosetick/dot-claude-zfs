@@ -1,0 +1,10 @@
+[Unit]
+Description=Rotating Btrfs snapshots of ~%i/.claude
+After=local-fs.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/dot-claude-btrfs/%i.conf
+ExecStart=/usr/local/sbin/dot-claude-btrfs-snap.zsh %i
+Nice=10
+IOSchedulingClass=idle

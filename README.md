@@ -7,7 +7,9 @@ never gets fully deleted, purged or pruned by inconsistent retention behavior in
 You are left with restore points, and a read-only view of every snapshot.  
 
 **SYNOPSIS:** Claude Code violates its own rules: its transcript cleanup does not follow the settings hierarchy it applies everywhere
-else. `dot-claude-zfs` helps work around this.  
+else.  
+
+`dot-claude-zfs` helps work around this.  
 
 ⭐ https://github.com/anthropics/claude-code/issues/59248 (seems to be the primary issue)  
 https://github.com/anthropics/claude-code/issues/41458  
@@ -23,8 +25,10 @@ https://github.com/anthropics/claude-code/issues/69140
 https://github.com/anthropics/claude-code/issues/75419  
 https://github.com/anthropics/claude-code/issues/61952  
 
-Put `~/.claude` on its own ZFS dataset with rotating snapshots, so Claude Code session transcripts can be restored after they are
-deleted.  
+---
+
+**SOLUTION:** Put `~/.claude` on its own ZFS dataset with rotating snapshots, so Claude Code session transcripts can be restored after they are
+deleted by claude code itself.  
 
 ## The problem  
 
@@ -86,6 +90,8 @@ zpool/home/user/dot-claude@auto-presleep-2026-12-02_1011  0B
 
 - Linux with OpenZFS, `$HOME` (or a parent) on a ZFS dataset  
 - systemd, zsh, rsync, sudo  
+
+No ZFS, but `$HOME` on Btrfs? See `btrfs/README.md` for a sibling setup using a Btrfs subvolume and read-only snapshots.  
 
 ## Install  
 

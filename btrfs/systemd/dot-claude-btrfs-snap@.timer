@@ -1,0 +1,11 @@
+[Unit]
+Description=Rotating Btrfs snapshots of ~%i/.claude
+
+[Timer]
+# Hourly. The script is idempotent and skips users who are not logged in.
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target
